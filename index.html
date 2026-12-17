@@ -1,110 +1,189 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Capumi: cozy focus that actually blocks distractions</title>
-  <meta name="description" content="A cozy focus app for Windows with a latte timer, a sleepy cat, and blocking that actually holds. One price, no subscription. Coming soon.">
-  <link rel="icon" href="cat.svg" type="image/svg+xml">
-  <meta property="og:title" content="Capumi: coming soon">
-  <meta property="og:description" content="Cozy focus that actually blocks distractions. One price, no subscription.">
-  <style>
-    :root {
-      --bg: #FDEEF0; --card: #FFF7F7; --ink: #2B2B2B; --ink-soft: #555555; --matcha: #C5D8A4; --border: #2B2B2B;
-      color-scheme: light dark;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #24213A; --card: #2D2A46; --ink: #EDE6F2; --ink-soft: #B9B0C9; --matcha: #9CC39A; --border: #EDE6F2; }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px;
-      background: var(--bg); color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.55;
-    }
-    main {
-      width: 100%; max-width: 560px; background: var(--card); border: 2px solid var(--border); border-radius: 22px;
-      padding: 40px 32px; text-align: center;
-    }
-    .cat { width: 140px; height: 140px; }
-    h1 { font-size: 2.4rem; margin: 8px 0 4px; letter-spacing: 0.01em; }
-    .soon { display: inline-block; font-size: 0.85rem; border: 1.5px solid var(--border); border-radius: 999px; padding: 2px 12px; }
-    .lead { font-size: 1.2rem; margin: 18px 0 6px; }
-    .price { font-weight: 600; margin: 0 0 22px; }
-    ul { list-style: none; padding: 0; margin: 0 0 24px; text-align: left; display: grid; gap: 8px; }
-    li { padding-left: 1.6em; position: relative; }
-    li::before { content: "☕"; position: absolute; left: 0; }
-    .story { color: var(--ink-soft); font-style: italic; margin: 0 0 28px; }
-    form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-    label { width: 100%; font-weight: 600; }
-    input[type=email] {
-      flex: 1 1 220px; padding: 10px 14px; border-radius: 999px; border: 2px solid var(--border);
-      background: var(--bg); color: var(--ink); font: inherit;
-    }
-    button {
-      padding: 10px 20px; border-radius: 999px; border: 2px solid var(--border); background: var(--matcha);
-      color: #2B2B2B; font: inherit; font-weight: 600; cursor: pointer;
-    }
-    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-    .thanks { font-weight: 600; font-size: 1.1rem; margin: 8px 0 0; }
-    button:disabled { opacity: 0.6; cursor: default; }
-    .small { font-size: 0.85rem; color: var(--ink-soft); margin: 10px 0 0; }
-    footer { margin-top: 28px; font-size: 0.95rem; }
-    a { color: var(--ink); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>capumi · a cosy focus app for windows</title>
+<meta name="description" content="capumi is a cosy focus app for windows. your timer, your to-do list and a site blocker live together, so sitting down to study feels calm instead of hard. you pay once and it's yours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
 </head>
-<body>
-  <main>
-    <img class="cat" src="cat.svg" alt="Capumi's icon: a sleepy cat that is also a cup">
-    <h1>Capumi</h1>
-    <span class="soon">coming soon for Windows</span>
+<body data-theme="day">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="still" aria-hidden="true"></div>
 
-    <p class="lead">A cozy focus app that actually blocks distractions.</p>
-    <p class="price">One price. No subscription.</p>
+<header class="top">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M12 10c1-4 4-5 8-2l8 7c3-.6 6-.6 9 0l8-7c4-3 7-2 8 2l.5 16c6 .5 9 4 9 10s-3 10-10 10h-2c-3 5-8 8-17 8-14 0-21-6-21-19z" fill="#fdf8ef" stroke="#3a3560" stroke-width="4" stroke-linejoin="round"/><path d="M19 33q3 3 6 0M37 33q3 3 6 0" stroke="#3a2a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="18" cy="40" r="3" fill="#f2b8c6"/><circle cx="44" cy="40" r="3" fill="#f2b8c6"/></svg>
+    <span>capumi</span>
+  </a>
+  <a class="pill" href="#waitlist">join the waitlist</a>
+</header>
 
-    <ul>
-      <li>A latte timer that fills as you focus, and a sleepy cat for your breaks.</li>
-      <li>Blocks the apps and sites you choose, and keeps blocking even if you close it.</li>
-      <li>Tasks, set study hours and your stats, all in one place.</li>
-      <li>Everything stays on your computer. Nothing is sent anywhere.</li>
-    </ul>
+<main id="top">
+  <section class="panel left hero" data-k="0">
+    <div class="card">
+      <p class="eyebrow">coming soon to windows</p>
+      <h1>a cosy focus app that won't let you cheat.</h1>
+      <p>capumi keeps your timer, your to-do list and a site blocker together, so when you sit down to study, everything you need is already waiting.</p>
+      <form class="wl" action="https://formspree.io/f/mnpvvgvj" method="POST" data-waitlist>
+        <label class="sr" for="email-0">your email</label>
+        <input id="email-0" type="email" name="email" required placeholder="your email" autocomplete="email">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">join the waitlist</button>
+        <p class="wl-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="soon">
+        <p class="soon-h">coming later</p>
+        <ul>
+          <li>a mobile version</li>
+          <li>studying with friends</li>
+          <li>starting a session straight from a task</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <p class="story">“I loved study apps and focus timers, but they all wanted a subscription. A blocker app gave me a real boost, but it could only block.
-      So I made my own, with everything you need.”</p>
+  <section class="panel right" data-k="1">
+    <article class="pop">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">01</span> focus timer</h2></div>
+      <div class="mock timer">
+        <div class="seg" role="group" aria-label="timer style"><button type="button" class="on" data-mode="pomo" aria-pressed="true">pomodoro</button><button type="button" data-mode="5217" aria-pressed="false">52/17</button><button type="button" data-mode="flow" aria-pressed="false">flowtime</button></div>
+        <div class="ring" data-ring>
+          <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" cx="60" cy="60" r="52"/></svg>
+          <div class="ring-in"><span class="lbl" data-t-top>focus</span><span class="big" data-t-time>25:00</span><span class="lbl" data-t-sub>round 1 of 4</span></div>
+        </div>
+        <div class="btns"><button type="button" class="b" data-t-pause>pause</button><button type="button" class="b ghost" data-t-end>end session</button></div>
+        <p class="stops" data-t-stops>3 stops left today</p>
+        <div class="pick-stops" role="group" aria-label="stops allowed per day"><span>stops a day</span><button type="button" data-stops="1" aria-pressed="false">1</button><button type="button" data-stops="2" aria-pressed="false">2</button><button type="button" class="on" data-stops="3" aria-pressed="true">3</button><button type="button" data-stops="4" aria-pressed="false">4</button><button type="button" data-stops="5" aria-pressed="false">5</button></div>
+      </div>
+      <p class="pop-text">short pomodoros, longer 52/17 stretches, or flowtime when you just want to keep going. pick whatever suits you today. you also choose how many times a day you're allowed to stop early, from 1 to 5. go on, give the buttons a press.</p>
+    </article>
+  </section>
 
-    <!-- Waitlist: a Formspree form made with the Capumi Gmail. -->
-    <form action="https://formspree.io/f/mnpvvgvj" method="POST">
-      <input type="hidden" name="_subject" value="New Capumi waitlist sign-up">
-      <label for="email">Want to know when it launches?</label>
-      <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-      <button type="submit">Tell me</button>
-    </form>
-    <p class="thanks" id="thanks" role="status" hidden>Thanks for joining the waitlist! We'll be in touch soon. ☕</p>
-    <p class="small">Only used to tell you when Capumi launches. Or email <a href="mailto:hello@capumi.app">hello@capumi.app</a>.</p>
-    <script>
-      // Sends the waitlist form in the background, so people stay on this page (without this, the form still works through Formspree's own page).
-      const form = document.querySelector('form');
-      const thanks = document.getElementById('thanks');
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const button = form.querySelector('button');
-        button.disabled = true;
-        try {
-          const reply = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-          if (!reply.ok) throw new Error(String(reply.status));
-          form.hidden = true;
-          thanks.textContent = "Thanks for joining the waitlist! We'll be in touch soon. ☕";
-        } catch {
-          thanks.textContent = 'Something went wrong. Please try again, or email hello@capumi.app.';
-          button.disabled = false;
-        }
-        thanks.hidden = false;
-      });
-    </script>
+  <section class="panel left" data-k="2">
+    <article class="pop">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">02</span> blocks for real</h2></div>
+      <div class="mock screen">
+        <div class="f f1 on" data-frame>
+          <div class="browser"><span class="url">youtube.com</span><span class="spin"></span></div>
+          <div class="skel"><i></i><i></i><i></i><i class="short"></i></div>
+          <p class="loading">opening…</p>
+        </div>
+        <div class="f f2 pink" data-frame>
+          <div class="browser"><span class="url">youtube.com</span></div>
+          <div class="block">
+            <svg class="cup" viewBox="0 0 80 80" aria-hidden="true"><circle cx="38" cy="42" r="30" fill="#f2b4c2"/><circle cx="38" cy="42" r="24" fill="#e48fa5"/><path d="M60 22l9-9" stroke="#f2b4c2" stroke-width="6" stroke-linecap="round"/><ellipse cx="42" cy="48" rx="16" ry="10" fill="#fdf6ee"/><circle cx="28" cy="45" r="8" fill="#fdf6ee"/><path d="M22 40l1-7 4 4M30 37l4-4 1 7" fill="#fdf6ee"/></svg>
+            <p class="b-title">not right now. this one can wait.</p>
+            <p class="b-sub">it opens again when your session ends at 15:30.</p>
+            <p class="verse">whatever you do, work at it with all your heart.</p>
+            <p class="ref">colossians 3:23</p>
+          </div>
+        </div>
+        <div class="f f3 dark" data-frame>
+          <p class="tm-title">task manager</p>
+          <div class="tm-row sel"><span>capumi</span><span>84 mb</span></div>
+          <div class="tm-row"><span>browser</span><span>612 mb</span></div>
+          <div class="tm-row"><span>music player</span><span>140 mb</span></div>
+          <div class="tm-row"><span>file explorer</span><span>58 mb</span></div>
+          <span class="end">end task</span>
+        </div>
+        <div class="f f4 pink" data-frame>
+          <div class="browser"><span class="url">youtube.com</span></div>
+          <div class="block">
+            <p class="b-title">not right now. this one can wait.</p>
+            <p class="verse">whatever you do, work at it with all your heart.</p>
+            <p class="ref">colossians 3:23</p>
+          </div>
+          <div class="toast"><b>capumi is back</b><span>it reopened by itself, and the block is still on.</span></div>
+        </div>
+      </div>
+      <div class="steps" role="group" aria-label="what happens"><button type="button" class="on" data-step="0">open youtube</button><button type="button" data-step="1">blocked</button><button type="button" data-step="2">end task</button><button type="button" data-step="3">it comes back</button></div>
+      <p class="pop-text">when you reach for youtube mid-session, capumi gently says not yet. even ending it in task manager won't help: it pops straight back, and the block holds through restarts and sleep too.</p>
+    </article>
+  </section>
 
-    <footer>
-      <a href="https://www.instagram.com/capumi.app/">Instagram</a> · <a href="https://www.tiktok.com/@capumi.app">TikTok</a>
-    </footer>
-  </main>
+  <section class="panel right" data-k="3">
+    <article class="pop">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">03</span> to-do list and reminders</h2></div>
+      <div class="mock todo">
+        <div class="todo-head"><b>today</b><span data-todo-count>1 of 3 done</span></div>
+        <ul class="tasks" data-tasks>
+          <li><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="english essay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></button><div class="t"><b>english essay</b><small>3 of 8 done · due fri</small><i class="pbar"><em></em></i></div></li>
+          <li class="done"><button type="button" class="box" role="checkbox" aria-checked="true" aria-label="maths hw"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></button><div class="t"><b>maths hw</b><small>p. 112–118 · today</small></div></li>
+          <li><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="read ch. 4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></button><div class="t"><b>read ch. 4</b><small>today</small></div></li>
+        </ul>
+        <form class="add" data-add><label class="sr" for="add-task">add a task</label><input id="add-task" type="text" maxlength="40" placeholder="add a task" autocomplete="off"><button type="submit">add</button></form>
+        <p class="reminder">reminder · english essay is due fri</p>
+        <div class="go"><label for="pick-task">focus on</label><select id="pick-task" data-pick></select><button type="button" data-start>start</button></div>
+        <p class="started" data-started role="status" aria-live="polite"></p>
+      </div>
+      <p class="pop-text">jot down what's on your plate, get a nudge before things are due, and pick a task when you start a session. ticking things off still feels as good as ever.</p>
+    </article>
+  </section>
+
+  <section class="panel left" data-k="4">
+    <article class="pop">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">04</span> a room for every mood</h2></div>
+      <div class="mock rooms" data-rooms>
+        <div class="room sunny"><i class="sun"></i><i class="hill"></i><i class="win"></i></div>
+        <div class="room rainy"><i class="city"></i><i class="rain"></i><i class="win"></i><i class="lamp"></i></div>
+        <div class="room-card"><span class="lbl">focus · round 2 of 4</span><span class="big" data-room-time>25:00</span><span class="rverse">whatever you do, work at it with all your heart.</span></div>
+        <div class="mode" role="group" aria-label="theme"><button type="button" class="on" data-room="light" aria-pressed="true">light</button><button type="button" data-room="dark" aria-pressed="false">dark</button></div>
+      </div>
+      <p class="pop-text">study in a sunny room or a rainy one, in light or dark, with a short verse to start each session. try switching it.</p>
+    </article>
+  </section>
+
+  <section class="panel right" data-k="5">
+    <article class="pop">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">05</span> your year in focus</h2></div>
+      <div class="mock year">
+        <div class="todo-head"><b>this year</b><span>less · more</span></div>
+        <div class="grid" data-grid></div>
+        <p class="peek" data-peek>tap a square to see that day.</p>
+        <div class="stats">
+          <div class="bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:65%"></i><i style="--h:30%"></i><i style="--h:50%"></i></div>
+          <div class="nums"><span><b>12</b> sessions this week</span><span><b>9h 40m</b> focused</span></div>
+        </div>
+      </div>
+      <p class="pop-text">every session is saved, so at the end of the year you can look back and see how far you've come.</p>
+    </article>
+  </section>
+
+  <section class="panel left" data-k="6">
+    <article class="pop">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">06</span> pay once</h2></div>
+      <div class="mock pay">
+        <div class="pay-row"><span>capumi for windows</span><b>one-time</b></div>
+        <div class="pay-row"><span>subscription</span><b>none</b></div>
+        <p class="stamp">yours to keep</p>
+      </div>
+      <p class="pop-text">you pay once and it's yours. no subscription needed to use it.</p>
+    </article>
+  </section>
+
+  <section class="panel left" data-k="7" id="waitlist">
+    <div class="card">
+      <p class="eyebrow">capumi</p>
+      <h2 class="end-h">coming soon to windows.</h2>
+      <p>leave your email and we'll let you know as soon as it's ready to download.</p>
+      <form class="wl" action="https://formspree.io/f/mnpvvgvj" method="POST" data-waitlist>
+        <label class="sr" for="email-1">your email</label>
+        <input id="email-1" type="email" name="email" required placeholder="your email" autocomplete="email">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">join the waitlist</button>
+        <p class="wl-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="small">coming later: studying with friends, and a mobile version.</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/ui.js"></script>
+<script type="module" src="js/scene.js"></script>
 </body>
 </html>
