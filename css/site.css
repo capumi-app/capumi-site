@@ -35,6 +35,13 @@ h1{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:800;line-height:1.08;letter-sp
 .button{display:inline-block;margin-top:20px;padding:13px 26px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:800;text-decoration:none;transition:transform .3s,background 1.2s,color 1.2s}
 .button:hover{transform:translateY(-2px)}
 .small{margin-top:18px;font-size:.85rem!important;opacity:.8}
+.top-r{display:flex;align-items:center;gap:8px}
+.soc{display:inline-flex;align-items:center;gap:6px;transition:background 1.2s,color 1.2s,transform .2s}
+.soc svg{flex:none}
+.soc:hover,.pill:hover{transform:translateY(-2px)}
+.follow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fbtn{font-weight:800;font-size:.9rem;text-decoration:none;padding:9px 18px;border-radius:99px;background:var(--btn);color:var(--btnink);transition:transform .3s,background 1.2s,color 1.2s}
+.fbtn:hover{transform:translateY(-2px)}
 .soon{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .soon-h{font-size:.76rem!important;font-weight:800;color:var(--accent)!important;margin-bottom:6px}
 .soon ul{list-style:none;display:grid;gap:4px}
@@ -192,6 +199,9 @@ h1{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:800;line-height:1.08;letter-sp
   .card p{font-size:.97rem}
   .button{margin-top:14px}
   .pill{font-size:.75rem;padding:7px 12px}
+  .soc span{display:none}
+  .soc{padding:7px 9px}
+  .top-r{gap:6px}
   .pop{width:100%}
   .mock{margin:12px 12px 0}
   .pop-text{padding:10px 16px 14px;font-size:.92rem}
