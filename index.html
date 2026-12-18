@@ -14,6 +14,19 @@
 <link rel="stylesheet" href="css/site.css?v=3">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
 <style>
+.wl-go{font-size:1rem;padding:12px 22px}
+.eo-wrap{margin-top:16px}
+.eo-wrap [data-form],.eo-wrap .emailoctopus-form-wrapper,.eo-wrap .emailoctopus-form{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;font-family:inherit!important;color:var(--ink)!important}
+.eo-wrap .emailoctopus-form-wrapper h1,.eo-wrap .emailoctopus-form-wrapper h2,.eo-wrap .emailoctopus-form-wrapper h3,.eo-wrap .emailoctopus-form-wrapper label,.eo-wrap .emailoctopus-heading{display:none!important}
+.eo-wrap .emailoctopus-form .form-control{width:100%!important;box-sizing:border-box!important;font:inherit!important;font-size:1rem!important;color:var(--ink)!important;background:var(--win)!important;border:1px solid var(--line)!important;border-radius:99px!important;padding:12px 18px!important;height:auto!important;box-shadow:none!important;margin:0 0 10px!important;transition:background 1.2s,color 1.2s}
+.eo-wrap .emailoctopus-form .form-control::placeholder{color:var(--winsoft)!important;opacity:1}
+.eo-wrap .emailoctopus-form .form-control:focus{outline:2px solid var(--accent)!important;outline-offset:2px}
+.eo-wrap .emailoctopus-form [type=submit]{width:100%!important;font:inherit!important;font-size:1rem!important;font-weight:800!important;color:var(--btnink)!important;background:var(--btn)!important;border:0!important;border-radius:99px!important;padding:12px 22px!important;margin:0!important;cursor:pointer;box-shadow:none!important;transition:transform .3s,background 1.2s,color 1.2s}
+.eo-wrap .emailoctopus-form [type=submit]:hover{transform:translateY(-1px)}
+.eo-wrap .emailoctopus-form [type=submit][disabled]{opacity:.6}
+.eo-wrap .emailoctopus-success-message,.eo-wrap .emailoctopus-error-message{font-family:inherit!important;font-size:.95rem!important;font-weight:700!important;color:var(--ink)!important;margin:6px 0 0!important;text-align:left!important}
+.eo-wrap .emailoctopus-error-message{color:#c0563f!important}
+.eo-wrap .mastfoot{display:block!important;opacity:.55;margin-top:10px!important}
 .top-r{display:flex;align-items:center;gap:8px}
 .top-r .soc{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1}
 .top-r .soc svg{display:block;flex:none;width:16px;height:16px}
@@ -42,13 +55,7 @@
       <p class="eyebrow">coming soon to windows</p>
       <h1>a cosy focus app that won't let you cheat.</h1>
       <p>capumi keeps your timer, your to-do list and a site blocker together, so when you sit down to study, everything you need is already waiting.</p>
-      <form class="wl" action="https://formspree.io/f/mnpvvgvj" method="POST" data-waitlist>
-        <label class="sr" for="email-0">your email</label>
-        <input id="email-0" type="email" name="email" required placeholder="your email" autocomplete="email">
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">join the waitlist</button>
-        <p class="wl-msg" role="status" aria-live="polite"></p>
-      </form>
+      <div class="wl"><a class="fbtn wl-go" href="#waitlist">join the waitlist</a></div>
       <div class="soon">
         <p class="soon-h">coming later</p>
         <ul>
@@ -184,19 +191,24 @@
       <p class="eyebrow">capumi</p>
       <h2 class="end-h">coming soon to windows.</h2>
       <p>leave your email and we'll let you know as soon as it's ready to download.</p>
-      <form class="wl" action="https://formspree.io/f/mnpvvgvj" method="POST" data-waitlist>
-        <label class="sr" for="email-1">your email</label>
-        <input id="email-1" type="email" name="email" required placeholder="your email" autocomplete="email">
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">join the waitlist</button>
-        <p class="wl-msg" role="status" aria-live="polite"></p>
-      </form>
+      <div class="eo-wrap"><script async src="https://eocampaign1.com/form/b44ac574-fad8-11f1-ad44-417446d8e669.js" data-form="b44ac574-fad8-11f1-ad44-417446d8e669"></script></div>
       <p class="small">coming later: studying with friends, and a mobile version.</p>
       <div class="follow"><a class="fbtn" href="https://www.instagram.com/capumi.app/" target="_blank" rel="noopener">instagram</a><a class="fbtn" href="https://www.tiktok.com/@capumi.app" target="_blank" rel="noopener">tiktok</a></div>
     </div>
   </section>
 </main>
 
+<script>
+(function(){
+  var w=document.querySelector('.eo-wrap');if(!w)return;
+  function fix(){
+    var b=w.querySelector('.emailoctopus-form [type=submit]');if(b&&b.value!=='join the waitlist')b.value='join the waitlist';
+    var i=w.querySelector('.emailoctopus-form input[type=email]');if(i&&i.placeholder!=='your email')i.placeholder='your email';
+    var ok=w.querySelector('.emailoctopus-success-message');if(ok&&/Thanks for subscribing/.test(ok.textContent))ok.textContent="you're on the list! we'll let you know as soon as capumi is ready.";
+  }
+  new MutationObserver(fix).observe(w,{childList:true,subtree:true,characterData:true});fix();
+})();
+</script>
 <script src="js/ui.js"></script>
 <script type="module" src="js/scene.js"></script>
 </body>
