@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>capumi · a cosy focus app for windows</title>
-<meta name="description" content="capumi is a cosy focus app for windows. your timer, your to-do list and a site blocker live together, so sitting down to study feels calm instead of hard. you pay once and it's yours.">
+<meta name="description" content="capumi is a cosy focus app for windows where your timer, your to-do list and a site blocker live together!">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
 <style>
 .wl-go{font-size:1rem;padding:12px 22px}
 .eo-wrap{margin-top:16px}
 .eo-wrap [data-form],.eo-wrap .emailoctopus-form-wrapper,.eo-wrap .emailoctopus-form{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;font-family:inherit!important;color:var(--ink)!important}
 .eo-wrap .emailoctopus-form-wrapper h1,.eo-wrap .emailoctopus-form-wrapper h2,.eo-wrap .emailoctopus-form-wrapper h3,.eo-wrap .emailoctopus-form-wrapper label,.eo-wrap .emailoctopus-heading{display:none!important}
-.eo-wrap .emailoctopus-form .form-control{width:100%!important;box-sizing:border-box!important;font:inherit!important;font-size:1rem!important;color:var(--ink)!important;background:var(--win)!important;border:1px solid var(--line)!important;border-radius:99px!important;padding:12px 18px!important;height:auto!important;box-shadow:none!important;margin:0 0 10px!important;transition:background 1.2s,color 1.2s}
+.eo-wrap .emailoctopus-form .form-control{width:100%!important;box-sizing:border-box!important;font:inherit!important;font-size:1rem!important;color:var(--ink)!important;background:var(--win)!important;border:1px solid var(--line)!important;border-radius:99px!important;padding:12px 18px!important;height:auto!important;box-shadow:none!important;margin:0 0 10px!important;}
 .eo-wrap .emailoctopus-form .form-control::placeholder{color:var(--winsoft)!important;opacity:1}
 .eo-wrap .emailoctopus-form .form-control:focus{outline:2px solid var(--accent)!important;outline-offset:2px}
-.eo-wrap .emailoctopus-form [type=submit]{width:100%!important;font:inherit!important;font-size:1rem!important;font-weight:800!important;color:var(--btnink)!important;background:var(--btn)!important;border:0!important;border-radius:99px!important;padding:12px 22px!important;margin:0!important;cursor:pointer;box-shadow:none!important;transition:transform .3s,background 1.2s,color 1.2s}
+.eo-wrap .emailoctopus-form [type=submit]{width:100%!important;font:inherit!important;font-size:1rem!important;font-weight:800!important;color:var(--btnink)!important;background:var(--btn)!important;border:0!important;border-radius:99px!important;padding:12px 22px!important;margin:0!important;cursor:pointer;box-shadow:none!important;transition:transform .3s}
 .eo-wrap .emailoctopus-form [type=submit]:hover{transform:translateY(-1px)}
 .eo-wrap .emailoctopus-form [type=submit][disabled]{opacity:.6}
 .eo-wrap .emailoctopus-success-message,.eo-wrap .emailoctopus-error-message{font-family:inherit!important;font-size:.95rem!important;font-weight:700!important;color:var(--ink)!important;margin:6px 0 0!important;text-align:left!important}
@@ -32,7 +32,7 @@
 .top-r .soc svg{display:block;flex:none;width:16px;height:16px}
 .top-r .soc span{display:block;line-height:1}
 .follow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.fbtn{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;line-height:1;text-decoration:none;padding:10px 18px;border-radius:99px;background:var(--btn);color:var(--btnink);transition:transform .3s,background 1.2s,color 1.2s}
+.fbtn{display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;line-height:1;text-decoration:none;padding:10px 18px;border-radius:99px;background:var(--btn);color:var(--btnink);transition:transform .3s}
 .fbtn:hover,.top-r .soc:hover{transform:translateY(-2px)}
 @media (max-width:760px){.top-r{gap:6px}.top-r .soc span{display:none}.top-r .soc{padding:7px 9px}}
 </style>
@@ -46,7 +46,7 @@
     <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M12 10c1-4 4-5 8-2l8 7c3-.6 6-.6 9 0l8-7c4-3 7-2 8 2l.5 16c6 .5 9 4 9 10s-3 10-10 10h-2c-3 5-8 8-17 8-14 0-21-6-21-19z" fill="#fdf8ef" stroke="#3a3560" stroke-width="4" stroke-linejoin="round"/><path d="M19 33q3 3 6 0M37 33q3 3 6 0" stroke="#3a2a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="18" cy="40" r="3" fill="#f2b8c6"/><circle cx="44" cy="40" r="3" fill="#f2b8c6"/></svg>
     <span>capumi</span>
   </a>
-  <div class="top-r"><a class="pill soc" href="https://www.instagram.com/capumi.app/" target="_blank" rel="noopener" aria-label="capumi on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>instagram</span></a><a class="pill soc" href="https://www.tiktok.com/@capumi.app" target="_blank" rel="noopener" aria-label="capumi on TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3c.5 2.8 2.4 4.6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>tiktok</span></a><a class="pill" href="#waitlist">join the waitlist</a></div>
+  <div class="top-r"><a class="pill soc" href="https://www.instagram.com/capumi.app/" target="_blank" rel="noopener" aria-label="capumi on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>instagram</span></a><a class="pill soc" href="https://www.tiktok.com/@capumi.app" target="_blank" rel="noopener" aria-label="capumi on TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3c.5 2.8 2.4 4.6 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>tiktok</span></a><a class="pill faq-link" href="#faq">questions</a><a class="pill" href="#waitlist">join the waitlist</a></div>
 </header>
 
 <main id="top">
@@ -54,7 +54,7 @@
     <div class="card">
       <p class="eyebrow">coming soon to windows</p>
       <h1>a cosy focus app that won't let you cheat.</h1>
-      <p>capumi keeps your timer, your to-do list and a site blocker together, so when you sit down to study, everything you need is already waiting.</p>
+      <p>capumi is a focus timer, a to-do list and a site blocker in one app. while a session is running, the apps and sites you picked stay blocked, even if you close capumi.</p>
       <div class="wl"><a class="fbtn wl-go" href="#waitlist">join the waitlist</a></div>
       <div class="soon">
         <p class="soon-h">coming later</p>
@@ -79,7 +79,7 @@
         <p class="stops" data-t-stops>3 stops left today</p>
         <div class="pick-stops" role="group" aria-label="stops allowed per day"><span>stops a day</span><button type="button" data-stops="1" aria-pressed="false">1</button><button type="button" data-stops="2" aria-pressed="false">2</button><button type="button" class="on" data-stops="3" aria-pressed="true">3</button><button type="button" data-stops="4" aria-pressed="false">4</button><button type="button" data-stops="5" aria-pressed="false">5</button></div>
       </div>
-      <p class="pop-text">short pomodoros, longer 52/17 stretches, or flowtime when you just want to keep going. pick whatever suits you today. you also choose how many times a day you're allowed to stop early, up to 5. go on, give the buttons a press.</p>
+      <p class="pop-text">you can use pomodoro, work for 52 minutes and rest for 17, or use flowtime, which counts up until you decide to stop. you also set how many times a day you can end a session early, and the most you can give yourself is 5. the buttons above work if you want to try them.</p>
     </article>
   </section>
 
@@ -121,7 +121,7 @@
         </div>
       </div>
       <div class="steps" role="group" aria-label="what happens"><button type="button" class="on" data-step="0">open youtube</button><button type="button" data-step="1">blocked</button><button type="button" data-step="2">end task</button><button type="button" data-step="3">it comes back</button></div>
-      <p class="pop-text">when you reach for youtube mid-session, capumi gently says not yet. even ending it in task manager won't help: it pops straight back, and the block stays on the whole time.</p>
+      <p class="pop-text">if you open youtube during a session, you'll get this page instead. ending capumi in task manager doesn't get around it, because it reopens by itself and the site stays blocked while it does.</p>
     </article>
   </section>
 
@@ -140,20 +140,20 @@
         <div class="go"><label for="pick-task">focus on</label><select id="pick-task" data-pick></select><button type="button" data-start>start</button></div>
         <p class="started" data-started role="status" aria-live="polite"></p>
       </div>
-      <p class="pop-text">jot down what's on your plate, get a nudge before things are due, and pick a task when you start a session. ticking things off still feels as good as ever.</p>
+      <p class="pop-text">add your tasks and capumi can remind you before they're due. when you start a session you can choose which task it's for, so you can see later where your time went.</p>
     </article>
   </section>
 
   <section class="panel left" data-k="4">
     <article class="pop">
-      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">04</span> a room for every mood</h2></div>
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><h2><span class="num">04</span> light and dark rooms</h2></div>
       <div class="mock rooms" data-rooms>
         <div class="room sunny"><i class="sun"></i><i class="hill"></i><i class="win"></i></div>
         <div class="room rainy"><i class="city"></i><i class="rain"></i><i class="win"></i><i class="lamp"></i></div>
         <div class="room-card"><span class="lbl">focus · round 2 of 4</span><span class="big" data-room-time>25:00</span><span class="rverse">whatever you do, work at it with all your heart.</span></div>
         <div class="mode" role="group" aria-label="theme"><button type="button" class="on" data-room="light" aria-pressed="true">light</button><button type="button" data-room="dark" aria-pressed="false">dark</button></div>
       </div>
-      <p class="pop-text">study in a sunny room or a rainy one, in light or dark, with a short verse to start each session. try switching it.</p>
+      <p class="pop-text">the light theme is a sunny room and the dark one is a rainy night. there's a short bible verse under the timer, which you can turn off in settings.</p>
     </article>
   </section>
 
@@ -169,7 +169,7 @@
           <div class="nums"><span><b>12</b> sessions this week</span><span><b>9h 40m</b> focused</span></div>
         </div>
       </div>
-      <p class="pop-text">every session is saved, so at the end of the year you can look back and see how far you've come.</p>
+      <p class="pop-text">capumi saves every session on your computer. you can check your week or month whenever you like, and in december it puts your whole year into one picture.</p>
     </article>
   </section>
 
@@ -181,19 +181,53 @@
         <div class="pay-row"><span>subscription</span><b>none</b></div>
         <p class="stamp">yours to keep</p>
       </div>
-      <p class="pop-text">you pay once and it's yours. no subscription needed to use it.</p>
+      <p class="pop-text">i made capumi partly because i was tired of paying for study apps every month, so it'll be a single payment with no subscription.</p>
     </article>
   </section>
 
-  <section class="panel left" data-k="7" id="waitlist">
+  <section class="panel left" data-k="7">
+    <div class="card">
+      <h2 class="end-h">also in capumi</h2>
+      <div class="soon">
+        <ul>
+          <li>blocks apps and games as well as websites</li>
+          <li>set hours, so blocking turns on by itself on the nights you pick</li>
+          <li>rain, waves, a campfire and other sounds while you focus</li>
+          <li>projects with steps, and tasks that repeat</li>
+          <li>a few different break ideas each time you rest</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel left" data-k="8" id="faq">
+    <div class="card faq">
+      <h2 class="end-h">questions</h2>
+      <div class="faq-list">
+        <details><summary>what can it run on?</summary><p>windows 11, on a 64-bit intel or amd computer. it should also work on 64-bit windows 10, but i'm still testing that. there's no mac version, and a mobile version is planned for later.</p></details>
+        <details><summary>why does it need admin permission?</summary><p>to block a website, capumi has to change a windows file that only an administrator can edit. windows asks you about this once, when you install it. your own account needs to be an administrator for website blocking to work.</p></details>
+        <details><summary>does it work in every browser?</summary><p>it isn't a browser extension. the block covers the whole computer, so switching to another browser doesn't get you around it. you can block apps and games too.</p></details>
+        <details><summary>what if i really need to stop?</summary><p>you can. press stop, wait 30 seconds and pick a reason. you get 3 early stops a day to start with, and you can set that anywhere from 0 to 5. there's also a pause button for short interruptions.</p></details>
+        <details><summary>what happens if i close it or restart my computer?</summary><p>the block stays on until your session was meant to end, and capumi opens again by itself.</p></details>
+        <details><summary>can i uninstall it?</summary><p>yes, from the installed apps list in windows, as long as nothing is being blocked at the time. there's also optional 18+ blocking, which is off unless you turn it on. switching that off takes about a day, and you can't uninstall capumi until it's off.</p></details>
+        <details><summary>what does it know about me?</summary><p>your tasks and your history stay on your computer. you don't need an account, and the app doesn't send anything over the internet unless you turn that on yourself.</p></details>
+        <details><summary>what are the verses?</summary><p>short bible verses that show under the timer, on the stop screen and when something is blocked. you can turn off the one under the timer in settings.</p></details>
+        <details><summary>how much will it cost?</summary><p>i haven't set the price yet. it'll be a single payment with no subscription.</p></details>
+        <details><summary>when is it coming out?</summary><p>there's no date yet. a few people are about to test it, and everyone on the waitlist will get an email when it's ready.</p></details>
+      </div>
+      <p class="small">something else? email <a href="mailto:hello@capumi.app">hello@capumi.app</a>.</p>
+    </div>
+  </section>
+
+  <section class="panel left" data-k="9" id="waitlist">
     <div class="card">
       <p class="eyebrow">capumi</p>
       <h2 class="end-h">coming soon to windows.</h2>
-      <p>leave your email and we'll let you know as soon as it's ready to download.</p>
+      <p>leave your email and i'll write to you when it's ready to download.</p>
       <div class="eo-wrap"><script async src="https://eocampaign1.com/form/b44ac574-fad8-11f1-ad44-417446d8e669.js" data-form="b44ac574-fad8-11f1-ad44-417446d8e669"></script></div>
-      <p class="small">coming later: studying with friends, and a mobile version.</p>
+      <p class="small">i'm also planning a mobile version and a way to study with friends.</p>
       <div class="follow"><a class="fbtn" href="https://www.instagram.com/capumi.app/" target="_blank" rel="noopener">instagram</a><a class="fbtn" href="https://www.tiktok.com/@capumi.app" target="_blank" rel="noopener">tiktok</a></div>
-      <p class="small">made by a student who got sick of paying monthly for study apps. questions? <a href="mailto:hello@capumi.app">hello@capumi.app</a></p>
+      <p class="small">made by a student. you can email me at <a href="mailto:hello@capumi.app">hello@capumi.app</a></p>
     </div>
   </section>
 </main>
@@ -204,12 +238,12 @@
   function fix(){
     var b=w.querySelector('.emailoctopus-form [type=submit]');if(b&&b.value!=='join the waitlist')b.value='join the waitlist';
     var i=w.querySelector('.emailoctopus-form input[type=email]');if(i&&i.placeholder!=='your email')i.placeholder='your email';
-    var ok=w.querySelector('.emailoctopus-success-message');if(ok&&/Thanks for subscribing/.test(ok.textContent))ok.textContent="you're on the list! we'll let you know as soon as capumi is ready.";
+    var ok=w.querySelector('.emailoctopus-success-message');if(ok&&/Thanks for subscribing/.test(ok.textContent))ok.textContent="you're on the list! i'll email you when capumi is ready.";
   }
   new MutationObserver(fix).observe(w,{childList:true,subtree:true,characterData:true});fix();
 })();
 </script>
-<script src="js/ui.js"></script>
-<script type="module" src="js/scene.js"></script>
+<script src="js/ui.js?v=5"></script>
+<script type="module" src="js/scene.js?v=4"></script>
 </body>
 </html>

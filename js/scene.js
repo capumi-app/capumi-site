@@ -10,11 +10,18 @@ const canvas = document.getElementById('scene');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lowPower = matchMedia('(max-width: 760px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1 : 1.5));
+/* How sharp the picture is. A computer that can't keep up gets a lighter one, a step at a time (see watchSpeed). */
+const LEVELS = lowPower ? [{ ratio: 1, blur: false }, { ratio: 0.75, blur: false }]
+  : [{ ratio: 1.25, blur: true }, { ratio: 1, blur: true }, { ratio: 1, blur: false }, { ratio: 0.75, blur: false }];
+let level = 0;
+renderer.setPixelRatio(Math.min(devicePixelRatio, LEVELS[0].ratio));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+/* Only the pen ever moves, so the shadows are drawn again when it does and not for every frame. */
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 const MAXAN = renderer.capabilities.getMaxAnisotropy();
 
 const scene = new THREE.Scene();
@@ -829,20 +836,23 @@ function sample(f) {
   return { p: L(a.S.p, b.S.p), t: L(a.S.t, b.S.t), fd: lerp(a.S.fd, b.S.fd, t), up: L(a.sec.up, b.sec.up), ap: lerp(a.sec.ap, b.sec.ap, t), sx: lerp(a.sec.sx, b.sec.sx, t), day: lerp(a.sec.day, b.sec.day, t), heart: lerp(a.sec.heart, b.sec.heart, t) };
 }
 const sections = [...document.querySelectorAll('[data-k]')];
+let centres = [];
+function measure() { centres = sections.map((s) => s.offsetTop + s.offsetHeight / 2 - innerHeight / 2); }
+new ResizeObserver(measure).observe(document.querySelector('main'));
 function scrollF() {
-  const y = scrollY;
-  const c = sections.map((s) => s.offsetTop + s.offsetHeight / 2 - innerHeight / 2);
+  const y = scrollY, c = centres;
   if (y <= c[0]) return 0;
   for (let i = 0; i < c.length - 1; i++) if (y < c[i + 1]) return i + (y - c[i]) / (c[i + 1] - c[i]);
   return c.length - 1;
 }
 
 /* post */
-const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: lowPower ? 4 : 2 });
 const composer = new EffectComposer(renderer, rt);
 composer.addPass(new RenderPass(scene, camera));
 const bokeh = new BokehPass(scene, camera, { focus: 6, aperture: 0.003, maxblur: 0.009 });
 if (!lowPower) composer.addPass(bokeh);
+bokeh.enabled = LEVELS[0].blur;
 composer.addPass(new OutputPass());
 const noDepth = [glass, rain, steam.pts, street.pts];
 const bokehRender = bokeh.render.bind(bokeh);
@@ -850,6 +860,7 @@ bokeh.render = (...args) => { noDepth.forEach((o) => { o.visible = false; }); bo
 
 function resize() {
   w = innerWidth; h = innerHeight;
+  measure();
   renderer.setSize(w, h, false);
   composer.setPixelRatio(renderer.getPixelRatio());
   composer.setSize(w, h);
@@ -897,8 +908,36 @@ function updateScreen(f) {
   scrTex.needsUpdate = true;
 }
 
-function frame() {
+/* 60 frames a second while the page or the camera moves, 30 while it is still. */
+let lastFrame = 0, busyUntil = 0, lastPen = -1;
+const stayBusy = () => { busyUntil = performance.now() + 1200; };
+addEventListener('scroll', stayBusy, { passive: true });
+addEventListener('resize', stayBusy);
+
+/* Drops a level when frames keep coming late while the page is scrolled. */
+let late = 0, counted = 0, startedAt = 0;
+function watchSpeed(now, gap) {
+  if (!startedAt) startedAt = now;
+  if (now - startedAt < 2500 || now > busyUntil || gap > 500) return;
+  counted++;
+  if (gap > 24) late++;
+  if (counted < 45) return;
+  if (late > 18 && level < LEVELS.length - 1) {
+    level++;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, LEVELS[level].ratio));
+    bokeh.enabled = LEVELS[level].blur;
+    resize();
+  }
+  late = 0; counted = 0;
+}
+
+function frame(ms) {
   if (document.body.classList.contains('no3d')) return;
+  requestAnimationFrame(frame);
+  const gap = ms - lastFrame;
+  if (gap < (ms < busyUntil ? 1000 / 60 : 1000 / 30) - 3) return;
+  lastFrame = ms;
+  watchSpeed(ms, gap);
   const dt = Math.min(clock3.getDelta(), 0.05);
   time += dt * (reduce ? 0.35 : 1);
   const f = scrollF();
@@ -969,6 +1008,7 @@ function frame() {
   tipW.y += Math.abs(Math.sin(curPen * 90)) * 0.015;
   pen.position.lerpVectors(penRestTip, tipW, wgt);
   pen.quaternion.slerpQuaternions(penRestQ, penWriteQ, wgt);
+  if (curPen !== lastPen) { lastPen = curPen; renderer.shadowMap.needsUpdate = true; }
 
   const tick = clamp((f - 3.0) / 0.2, 0, 1);
   if (Math.abs(tick - curTick) > 0.02 || (tick !== curTick && (tick === 0 || tick === 1))) { curTick = tick; st3.draw(tick); }
@@ -979,7 +1019,6 @@ function frame() {
 
   composer.render(dt);
   if (!canvas.classList.contains('on')) canvas.classList.add('on');
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 

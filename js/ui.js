@@ -195,14 +195,18 @@
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error(String(r.status));
-          form.classList.add('done'); msg.textContent = "you're on the list! we'll let you know as soon as capumi is ready.";
+          form.classList.add('done'); msg.textContent = "you're on the list! i'll email you when capumi is ready.";
         })
         .catch(function () { btn.disabled = false; msg.textContent = "hmm, that didn't go through. could you try again in a minute?"; });
     });
   });
 
-  setTimeout(function () {
+  /* the flat picture, if the 3d one has not come after 8 seconds of looking at the page: a tab in the background draws nothing */
+  var waited = 0, wait = setInterval(function () {
     var sc = document.getElementById('scene');
-    if (sc && !sc.classList.contains('on')) document.body.classList.add('no3d');
-  }, 8000);
+    if (!sc || sc.classList.contains('on')) { clearInterval(wait); return; }
+    if (document.hidden) return;
+    waited++;
+    if (waited >= 8) { clearInterval(wait); document.body.classList.add('no3d'); }
+  }, 1000);
 })();
