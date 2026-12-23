@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>capumi: privacy policy</title>
+<meta name="description" content="What Capumi keeps, where it keeps it, and what it sends.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="css/site.css?v=4">
+<style>
+body{text-transform:lowercase}
+.privacy{max-width:760px;margin:0 auto;padding:104px 20px 64px}
+.privacy h1{margin-bottom:6px}
+.privacy h2{font-size:1.3rem;margin:32px 0 8px}
+.privacy p{margin:0 0 12px}
+.privacy ul{padding-left:20px;margin:0 0 12px}
+.privacy li{margin-bottom:8px}
+.privacy code{overflow-wrap:anywhere}
+.privacy a{color:var(--ink);font-weight:700}
+.privacy .top{position:absolute}
+</style>
+</head>
+<body data-theme="day">
+<header class="top"><a class="brand" href="index.html">capumi</a></header>
+<main class="privacy">
+<h1>Privacy policy</h1>
+<p>For the Capumi app for Windows and the website capumi.app. Last changed 24 December 2026.</p>
+<h2>The short version</h2>
+<p>Capumi keeps your data on your computer. There's no account, no ads and no tracking. Your data is only sent anywhere if you connect Google Drive, and that's off until you turn it on.</p>
+<h2>What Capumi saves</h2>
+<p>These are saved in your Windows user folder, <code>%APPDATA%\Capumi</code>. Only you and administrators of the computer can open it.</p>
+<ul>
+<li><b>Tasks</b>: their titles, dates, deadlines, reminders and urgency, and when you finished or archived them.</li>
+<li><b>Calendar notes</b> (<code>calendar.json</code>): their names, days, times, reminders and details.</li>
+<li><b>Blocked apps and sites, and allowed apps</b>: the names and web addresses you add. For an allowed app, also where its file is.</li>
+<li><b>Settings</b>: your theme, timer and other choices.</li>
+<li><b>Focus history</b> (<code>sessions.json</code>): when each session started and ended, and when a blocked app or site stopped you. You can look at it, export it or reset it in Settings, Data.</li>
+<li><b>Emergency stops</b> (<code>state.json</code>): when you ended set hours early, and the reason if you gave one. Resetting your stats clears these.</li>
+<li><b>Recently deleted</b> (<code>recently-deleted.json</code>): tasks, apps and sites you removed. They're kept for 30 days so you can put them back. After that, Capumi clears them the next time it starts, you delete something, or you open Recently deleted.</li>
+<li><b>Your own reminder sounds</b> (<code>reminder-sound.json</code>): the first 3 seconds and the file name of each one you add, up to four. Backups leave them out.</li>
+<li><b>Problem log</b> (<code>problems.json</code>): the time and type of an error, and where in Capumi's code it happened. The error message is left out because it could mention a task, site, program or folder. Entries are removed after 30 days. You can read, copy or clear the log in Settings, Data.</li>
+</ul>
+<p>The part that blocks sites has its own folder, <code>C:\ProgramData\Capumi</code>. It holds a copy of your Windows hosts file from before blocking started, and a log of when blocking went on and off. Your tasks and history aren't in it.</p>
+<h2>What Capumi looks at while blocking</h2>
+<p>Capumi doesn't take screenshots, record what you type, or read window titles or anything inside your programs.</p>
+<ul>
+<li><b>Open programs.</b> During a focus session or set hours, Capumi checks a few times a second which programs are running and which have a window open, so it can close blocked ones. It sees each program's name and where it is on your computer. It also checks just before "Allowed apps only" starts, and when you press "Add an open app". The list isn't saved or sent, but closing a blocked app may be counted in your focus history.</li>
+<li><b>Blocked sites you try to open.</b> Capumi notes the site's name so it can show the reminder and count the visit. Every other site goes straight to the internet without passing through Capumi.</li>
+<li><b>18+ sites</b>, if you turn on 18+ blocking. Windows asks Capumi about sites on the 18+ list, and only those. Capumi blocks them and keeps no record of it.</li>
+<li><b>Your browsers.</b> Capumi checks which browsers are installed, because some need the 18+ list added in a different way. It also checks which ones are open when blocking starts.</li>
+<li><b>Your microphone and camera.</b> When blocking starts, Capumi checks whether a program is using the microphone, or the camera where Windows records that. If one is, you're probably in a call, so Capumi doesn't interrupt your browser's connections until it ends. It doesn't listen, watch or note which program it was.</li>
+<li><b>Clock changes.</b> Capumi reads Windows' record of who changed the clock and when Windows last got the time, and nothing else there, so that changing the clock can't end set hours early.</li>
+</ul>
+<h2>Changes it makes to Windows</h2>
+<p>Blocking a site means adding it to the Windows hosts file, which needs administrator permission. Windows asks you for this once, when you install Capumi. After that, a small helper adds Capumi's own lines to the file and removes them when the session ends or you uninstall. It leaves the rest of the file alone.</p>
+<p>When blocking starts, two short changes make browsers drop blocked pages that are already open. Capumi adds an address that exists only inside your computer (127.77.77.77) for about a second, and a temporary firewall rule stops open browsers using a type of connection called QUIC for about a minute. Neither sends anything.</p>
+<h2>What Capumi sends</h2>
+<p>By default, Capumi doesn't send your data anywhere. It has no analytics, crash reports or update checks, and the Bible verses come with the app. Google Drive backup and 18+ blocking are the two features that use the internet, and both are off until you turn them on.</p>
+<p>If you write to us from <b>Help</b>, Capumi opens your own email app with the message filled in. The problem log is included if you leave it ticked. Nothing goes until you press Send there. If the message is long, Capumi copies it so you can paste it in. <b>Copy details for a bug report</b> puts the version numbers of Capumi and Windows, and the problem log, on your clipboard.</p>
+<h2>Google Drive backup</h2>
+<p>This only runs if you press <b>Connect Google Drive</b> in Settings, Data.</p>
+<ul>
+<li><b>Signing in</b> happens on Google's own page, so Capumi never sees your password. It asks for access to one hidden folder of its own in your Drive. It can't see, change or delete your other files.</li>
+<li><b>What's in a backup</b>: tasks, sections and projects, calendar notes, blocked apps, set hours, reasons for stopping, the break checklist and how the app looks. Blocked sites and focus history are left out unless you tick them, and you can untick the rest. Each backup also has a random number so Capumi can tell your computers apart.</li>
+<li><b>Where it goes</b>: straight from your computer to your Google Drive. We never receive it.</li>
+<li><b>When</b>: once a day while Capumi is open, if something changed, and whenever you press <b>Back up now</b>. You can turn the daily backup off. Capumi keeps the last 10 backups from each computer and deletes older ones.</li>
+<li><b>Who can read it</b>: Capumi doesn't add a password to the backup. Google stores it like your other Drive files, so Google could technically read it.</li>
+<li><b>What stays on your computer</b> (<code>drive.json</code>): Google's permission, your Google email address and your backup choices. Windows locks the permission so that only your Windows account can use it.</li>
+<li><b>Stopping</b>: <b>Disconnect</b> makes Capumi forget the permission, but leaves your backups in Drive. To delete them and remove the permission at Google, open Google Drive in a browser and go to Settings, <b>Manage apps</b>, <b>Options</b> beside Capumi, then <b>Disconnect from Drive</b>.</li>
+</ul>
+<p>Capumi uses information from Google only to back up and restore your data. It isn't used for ads or passed to anyone else. Capumi's use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements.</p>
+<h2>18+ blocking</h2>
+<p>To keep safe search on, Capumi looks up the internet addresses of four names when you turn this on, and once a day after that: forcesafesearch.google.com, strict.bing.com, safe.duckduckgo.com and restrictmoderate.youtube.com. Your browser does the same kind of lookup for every site you visit, and it contains nothing about you.</p>
+<p>Capumi also looks up a made-up name ending in "name-rules-check.invalid" to test that the blocking works. This normally stays on your computer. If the blocking isn't working, the lookup goes to your network like any other.</p>
+<p>While 18+ blocking is on, Capumi changes some settings in Chrome, Edge, Brave and Firefox. It turns secure DNS off and SafeSearch on, and makes them look up names through Windows. Chrome and Edge will say "Managed by your organisation" because of this. The settings go back when you turn it off.</p>
+<h2>Removing everything</h2>
+<p>Uninstalling Capumi removes its scheduled tasks, its lines in the hosts file, its 18+ rules and the <code>C:\ProgramData\Capumi</code> folder. Your own data stays in <code>%APPDATA%\Capumi</code> in case you reinstall. Delete that folder to remove it. Backups in Google Drive stay there until you delete them.</p>
+<h2>This website</h2>
+<ul>
+<li><b>Waitlist</b>: if you join, EmailOctopus stores your email address and sends our emails. We only use it to write to you about Capumi. You can leave with the unsubscribe link in any email, or by writing to us.</li>
+<li><b>Other services</b>: GitHub Pages hosts this site. The fonts come from Google Fonts, the 3D scene uses code from jsDelivr, and the waitlist form comes from EmailOctopus. These services can see your internet address when they load, as with any website. We don't add analytics or ads.</li>
+</ul>
+<h2>Changes and contact</h2>
+<p>We'll update this page before Capumi starts doing anything new with your data, and change the date at the top. The app has the same information in Settings, Data, Your privacy.</p>
+<p>If you have a question or want something removed, email <a href="mailto:help@capumi.app">help@capumi.app</a>.</p>
+</main>
+</body>
+</html>
