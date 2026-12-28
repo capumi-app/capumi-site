@@ -2,7 +2,7 @@
    While onSale is false, every main button leads to the waitlist. */
 var SHOP = {
   onSale: false,                      // change to true on launch day
-  price: 'Price to be announced',     // PLACEHOLDER. For example 'A$29'
+  price: 'Launch price A$24.99',      // the words shown as the price
   buyLink: '',                        // PLACEHOLDER. The Payhip address, starting with https://
   downloadLink: ''                    // PLACEHOLDER. The address of the installer, starting with https://
 };
