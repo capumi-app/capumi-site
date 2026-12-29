@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A drawn study desk by a window, with a white cat peeking over a laptop that's running Capumi">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="paper">
 <header class="top">
@@ -28,21 +28,22 @@
 </header>
 <main class="doc">
 <h1>Privacy policy</h1>
-<p>For the Capumi app for Windows and the website capumi.app. Last changed 28 December 2026.</p>
+<p>For the Capumi app for Windows and the website capumi.app. Last changed 30 December 2026.</p>
 <h2>The short version</h2>
-<p>Capumi keeps your data on your computer. There's no account, no ads and no tracking. Your data is only sent anywhere if you connect Google Drive, and that's off until you turn it on. If you buy Capumi, your key is checked online once.</p>
+<p>Capumi keeps your data on your computer. There's no account, no ads and no tracking. Your data is only sent anywhere if you connect Google Drive, and that's off until you turn it on. If you buy Capumi, your key is checked online once. Capumi can also ask our website whether there's a newer version, but only if you say yes to that.</p>
 <h2>What Capumi saves</h2>
 <p>These are saved in your Windows user folder, <code>%APPDATA%\Capumi</code>. Only you and administrators of the computer can open it.</p>
 <ul>
 <li><b>Tasks</b>: their titles, dates, deadlines, reminders and urgency, and when you finished or archived them.</li>
 <li><b>Subjects</b> (<code>subjects.json</code>): your school year's term dates, your subjects' names and colours, the terms you left one out of, and your marks and goals. When you delete a mark, only its random number and the time stay, so that two computers can agree on it later.</li>
-<li><b>Calendar notes</b> (<code>calendar.json</code>): their names, days, times, reminders and details.</li>
+<li><b>Calendar notes</b> (<code>calendar.json</code>): their names, days, times, reminders and details. If you add holidays from a calendar file, their names and dates too, and the file's name.</li>
 <li><b>Blocked apps and sites, and allowed apps</b>: the names and web addresses you add. For an allowed app, also where its file is.</li>
 <li><b>Settings</b>: your theme, timer and other choices.</li>
 <li><b>Focus history</b> (<code>sessions.json</code>): when each session started and ended, and when a blocked app or site stopped you. You can look at it, export it or reset it in Settings, Data.</li>
 <li><b>Emergency stops</b> (<code>state.json</code>): when you ended set hours early, and the reason if you gave one. Resetting your stats clears these.</li>
 <li><b>Recently deleted</b> (<code>recently-deleted.json</code>): tasks, apps and sites you removed. They're kept for 30 days so you can put them back. After that, Capumi clears them the next time it starts, you delete something, or you open Recently deleted.</li>
 <li><b>Your own reminder sounds</b> (<code>reminder-sound.json</code>): the first 3 seconds and the file name of each one you add, up to four. Backups leave them out.</li>
+<li><b>Updates</b> (<code>updates.json</code>): whether Capumi may check for updates, when it last did, the newest version it heard of, and until when it stays quiet after you press Later or Get it, and which version you last read the news of. If you're new, also the day you first opened it, so it doesn't ask on your first day.</li>
 <li><b>Problem log</b> (<code>problems.json</code>): the time and type of an error, and where in Capumi's code it happened. The error message is left out because it could mention a task, site, program or folder. Entries are removed after 30 days. You can read, copy or clear the log in Settings, Data.</li>
 </ul>
 <p>The part that blocks sites has its own folder, <code>C:\ProgramData\Capumi</code>. It holds a copy of your Windows hosts file from before blocking started, and a log of when blocking went on and off. Your tasks and history aren't in it.</p>
@@ -52,6 +53,7 @@
 <li><b>Open programs.</b> During a focus session or set hours, Capumi checks a few times a second which programs are running and which have a window open, so it can close blocked ones. It sees each program's name and where it is on your computer. It also checks just before "Allowed apps only" starts, and when you press "Add an open app". The list isn't saved or sent. Closing a blocked app may be counted in your focus history, and after "Allowed apps only" Capumi keeps the names and folders of up to 10 programs it closed, until the next one, so you can allow them in Settings.</li>
 <li><b>Blocked sites you try to open.</b> Capumi notes the site's name so it can show the reminder and count the visit. Every other site goes straight to the internet without passing through Capumi.</li>
 <li><b>18+ sites</b>, if you turn on 18+ blocking. Windows asks Capumi about sites on the 18+ list, and only those. Capumi blocks them and keeps no record of it.</li>
+<li><b>Your apps.</b> Capumi checks whether the apps on your blocked list, and the ones it suggests, are installed, so it only offers ones you have. It looks in their usual folders and at your Start menu shortcuts, which also lead it to each app's logo, your allowed apps included. It remembers where a blocked app was when it closed it, for up to 100 programs. None of this is sent.</li>
 <li><b>Your browsers.</b> Capumi checks which browsers are installed, because some need the 18+ list added in a different way. It also checks which ones are open when blocking starts.</li>
 <li><b>Clock changes.</b> Capumi reads Windows' record of who changed the clock and when Windows last got the time, and nothing else there, so that changing the clock can't end set hours early.</li>
 </ul>
@@ -59,10 +61,13 @@
 <p>Blocking a site means adding it to the Windows hosts file, which needs administrator permission. Windows asks you for this once, when you install Capumi. After that, a small helper adds Capumi's own lines to the file and removes them when the session ends or you uninstall. It leaves the rest of the file alone.</p>
 <p>When blocking starts, two short changes make browsers drop blocked pages that are already open. Capumi adds an address that exists only inside your computer (127.77.77.77) for about a second, and a temporary firewall rule stops open browsers using a type of connection called QUIC for about a minute. Neither sends anything.</p>
 <h2>What Capumi sends</h2>
-<p>By default, Capumi doesn't send your data anywhere. It has no analytics, crash reports or update checks, and the Bible verses come with the app. Google Drive backup and 18+ blocking are the two features that use the internet, and both are off until you turn them on. The only other time is when you enter a key you bought or take it off a computer, explained under "The 14 days and your key".</p>
+<p>By default, Capumi doesn't send your data anywhere. It has no analytics or crash reports, and the Bible verses come with the app. Checking for updates, Google Drive backup and 18+ blocking are the three features that use the internet, and all of them are off until you turn them on. Besides those, Capumi goes online when you press <b>Check now</b>, and when you enter a key you bought or take it off a computer, explained under "The 14 days and your key".</p>
 <p>If you write to us from <b>Help</b>, Capumi opens your own email app with the message filled in. The problem log is included if you leave it ticked. Nothing goes until you press Send there. If the message is long, Capumi copies it so you can paste it in. <b>Copy details for a bug report</b> puts the version numbers of Capumi and Windows, and the problem log, on your clipboard.</p>
+<h2>Checking for updates</h2>
+<p>Capumi asks you once if it may look for new versions. If you say yes, it fetches a small file from capumi.app once a day while it's open, and the file holds nothing but the newest version number. If it gets no answer, it tries again an hour later. <b>Check now</b> in Settings, Online, does the same whenever you press it, even with the daily check off.</p>
+<p>The request is the same from every computer, so it doesn't say which version you have, and it has no key, name or number that could tell yours apart. The company that hosts our website (GitHub at the time of writing) sees your internet address and the time, as with any website. When there's a new version, <b>Get it</b> opens the download page in your browser. Capumi doesn't download or install anything by itself.</p>
 <h2>Google Drive backup</h2>
-<p>This only runs if you press <b>Connect Google Drive</b> in Settings, Data.</p>
+<p>This only runs if you press <b>Connect Google Drive</b> in Settings, Online.</p>
 <ul>
 <li><b>Signing in</b> happens on Google's own page, so Capumi never sees your password. It asks for access to one hidden folder of its own in your Drive. It can't see, change or delete your other files.</li>
 <li><b>What's in a backup</b>: tasks, sections and projects, calendar notes, the names of blocked and allowed apps, set hours, reasons for stopping, the break checklist and how the app looks. Blocked sites, focus history and your school years, subjects and marks are left out unless you tick them, and you can untick the rest. Each backup also has a random number so Capumi can tell your computers apart.</li>
@@ -96,7 +101,7 @@
 <p>If you have a question or want something removed, email <a href="mailto:help@capumi.app">help@capumi.app</a>.</p>
 </main>
 <footer class="foot">
-  <nav aria-label="More"><a href="index.html">Home</a><a href="index.html#price">Price</a><a href="index.html#questions">Questions</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="https://www.instagram.com/capumi.app/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@capumi.app" target="_blank" rel="noopener">TikTok</a><a href="mailto:hello@capumi.app">hello@capumi.app</a></nav>
+  <nav aria-label="More"><a href="index.html">Home</a><a href="index.html#price">Price</a><a href="index.html#questions">Questions</a><a href="download.html">Download</a><a href="whats-new.html">What's new</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="https://www.instagram.com/capumi.app/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@capumi.app" target="_blank" rel="noopener">TikTok</a><a href="mailto:hello@capumi.app">hello@capumi.app</a></nav>
   <p>Made by a student and a cat.</p>
 </footer>
 <script src="js/shop.js?v=2"></script>

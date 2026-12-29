@@ -98,3 +98,10 @@ summary::after{content:"+";color:var(--line);font-size:1.4rem;line-height:1.1}de
 @media (max-width:760px),(max-aspect-ratio:1/1){.hero>div{width:auto;right:16px;top:84px}.hero p{font-size:1rem;margin-bottom:14px}.stop{padding-bottom:18vh}.cap{padding:20px 22px}}
 @media (max-width:760px){.links a:not(.btn){display:none}.links a.btn{padding:9px 16px;font-size:.94rem}.shots,.price{grid-template-columns:1fr}.wrap{padding:44px 0}.card{padding:26px 22px}.list{padding-top:44px}.sheet{border-radius:28px 28px 0 0}.brand{padding:6px 14px 6px 10px;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.says{opacity:1}}
+
+/* download and what's new: the app's big light letters, the cat over the edge, a tile for each change */
+.lead-card{margin-top:70px;padding-top:36px}.lead-card .peeker{left:auto;right:36px;margin:0;width:120px;top:-65px}
+.doc h1.light{font-weight:300;font-size:clamp(2.6rem,6vw,3.6rem);letter-spacing:-.02em}.lead-card .lead{margin-bottom:0}.lead-card .acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.tiles{list-style:none;display:grid;gap:10px}.doc .tiles{padding:0;margin:0 0 24px}.doc .tiles li{display:flex;gap:14px;align-items:flex-start;margin:0;padding:14px 18px;border-radius:18px;background:var(--tint)}
+.tiles .strawberry{background:#F6E1DE!important}.tiles .matcha{background:#E6EAD3!important}.tiles h3{font-size:1.1rem;margin:2px 0}.doc .tiles p{margin:0}
+.tiles svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(255,253,248,.75);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
