@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Capumi">
-<meta property="og:title" content="Capumi: a cosy focus app that won't let you cheat">
+<meta property="og:title" content="Capumi: a cosy focus app that's hard to cheat">
 <meta property="og:description" content="Start the timer and it blocks the sites that eat your evening. There's a to-do list too, and a cat.">
 <meta property="og:url" content="https://capumi.app/">
 <meta property="og:image" content="https://capumi.app/img/share.jpg">
@@ -56,7 +56,7 @@
 </header>
 <main id="top">
 <section class="stop hero" data-stop="0"><div>
-  <h1>A cosy focus app that won't let you cheat.</h1>
+  <h1>A cosy focus app that's hard to cheat.</h1>
   <p>Start the timer and it blocks the sites that eat your evening. There's a to-do list too, and a cat.</p>
   <a class="btn" data-main-button href="#waitlist">Join the waitlist</a>
   <p class="small">Coming soon to Windows 10 and 11. <span class="wide-hint">Psst, the lamp works.</span><span class="tall-hint">You can pat the cat.</span></p>
@@ -133,7 +133,8 @@
 <path d="M-6 11h12l-6 7z" fill="#613E25"/><path d="M-9 21q4.5 7 9 0q4.5 7 9 0M-46 12l-22 -4M-46 20l-22 3M46 12l22 -4M46 20l22 3" fill="none" stroke="#613E25" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /><g fill="#FFFBF2" stroke="#B5815A" stroke-width="5"><ellipse cx="-52" cy="26" rx="15" ry="10"/><ellipse cx="52" cy="26" rx="15" ry="10"/></g></svg>
     <h2>Want to know when it's ready?</h2>
     <p>Leave your email and I'll let you know when you can download it.</p>
-    <div class="eo-wrap"><script async src="https://eocampaign1.com/form/b44ac574-fad8-11f1-ad44-417446d8e669.js" data-form="b44ac574-fad8-11f1-ad44-417446d8e669"></script></div>
+    <div class="eo-wrap" id="signup"><a class="btn" id="open-signup" href="#waitlist">Join the waitlist</a></div>
+    <p class="small">I'll only use it to write to you about Capumi, and you can unsubscribe whenever you like. The <a href="privacy.html">privacy policy</a> has the details.</p>
     <p class="small">You can also follow along on <a href="https://www.instagram.com/capumi.app/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.tiktok.com/@capumi.app" target="_blank" rel="noopener">TikTok</a>. I want to make Mac and mobile versions later, and a way to study with friends.</p>
   </div>
 </section>
@@ -151,6 +152,23 @@
     var ok=w.querySelector('.emailoctopus-success-message');if(ok&&/Thanks for subscribing/.test(ok.textContent))ok.textContent="You're on the list! I'll email you when Capumi is ready.";
   }
   new MutationObserver(fix).observe(w,{childList:true,subtree:true,characterData:true});fix();
+  /* the form comes from EmailOctopus and Google, so it is only fetched when somebody presses Join the waitlist */
+  var open=document.getElementById('open-signup'),begun=false;
+  function load(){
+    if(begun)return;begun=true;open.textContent='One moment…';
+    var s=document.createElement('script');s.async=true;s.src='https://eocampaign1.com/form/b44ac574-fad8-11f1-ad44-417446d8e669.js';
+    s.setAttribute('data-form','b44ac574-fad8-11f1-ad44-417446d8e669');
+    var done=new MutationObserver(function(){
+      var i=w.querySelector('.emailoctopus-form input[type=email]');if(!i)return;
+      done.disconnect();open.hidden=true;i.focus({preventScroll:true});
+    });
+    done.observe(w,{childList:true,subtree:true});
+    s.onerror=function(){done.disconnect();s.remove();begun=false;open.textContent="It didn't load. Try again?";};
+    w.appendChild(s);
+  }
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#waitlist"]');if(a)load();});
+  function byLink(){if(location.hash==='#waitlist')load();}
+  addEventListener('hashchange',byLink);byLink();
 })();
 </script>
 <script src="js/shop.js?v=2"></script>
